@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blockchain Logistics Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <div id="loginPage" class="login-page">
+
+        <div class="login-container">
+
+            <div class="login-logo">
+                🔗
+            </div>
+
+            <h1>LogiChain</h1>
+
+            <p class="login-subtitle">
+                Blockchain-Based Logistics Management System
+            </p>
+
+            <div class="login-box">
+
+                <h2>Welcome Back</h2>
+
+                <p>Select your role to continue</p>
+
+                <label>Role</label>
+
+                <select id="loginRole">
+                    <option value="Manufacturer">Manufacturer</option>
+                    <option value="Warehouse">Warehouse</option>
+                    <option value="Transport">Transport Company</option>
+                    <option value="Retailer">Retailer</option>
+                    <option value="Customer">Customer</option>
+                    <option value="Admin">Administrator</option>
+                </select>
+
+                <button class="primary-btn" onclick="login()">
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN APPLICATION ================= -->
+
+    <div id="app" class="app hidden">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+                    🔗
+                </div>
+
+                <div>
+                    <h2>LogiChain</h2>
+                    <span>Blockchain Logistics</span>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <button onclick="showPage('dashboard')" class="menu-item active">
+                    <span>📊</span>
+                    Dashboard
+                </button>
+
+                <button onclick="showPage('manufacturer')" class="menu-item">
+                    <span>🏭</span>
+                    Manufacturer
+                </button>
+
+                <button onclick="showPage('warehouse')" class="menu-item">
+                    <span>🏢</span>
+                    Warehouse
+                </button>
+
+                <button onclick="showPage('transport')" class="menu-item">
+                    <span>🚚</span>
+                    Transportation
+                </button>
+
+                <button onclick="showPage('retailer')" class="menu-item">
+                    <span>🏪</span>
+                    Retailer
+                </button>
+
+                <button onclick="showPage('customer')" class="menu-item">
+                    <span>👤</span>
+                    Customer Tracking
+                </button>
+
+                <button onclick="showPage('history')" class="menu-item">
+                    <span>🔗</span>
+                    Blockchain History
+                </button>
+
+                <button onclick="showPage('admin')" class="menu-item">
+                    <span>⚙️</span>
+                    Admin
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="network-status">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <strong>Network Status</strong>
+                        <small>Fabric Network Online</small>
+                    </div>
+
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    🚪 Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP NAVBAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <button class="mobile-menu" onclick="toggleSidebar()">
+                        ☰
+                    </button>
+
+                    <h2 id="pageTitle">
+                        Dashboard
+                    </h2>
+
+                    <p id="pageSubtitle">
+                        Overview of your logistics network
+                    </p>
+
+                </div>
+
+
+                <div class="user-area">
+
+                    <div class="notification">
+                        🔔
+                        <span class="notification-count">3</span>
+                    </div>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar">
+                            GS
+                        </div>
+
+                        <div>
+                            <strong>Goutham</strong>
+                            <small id="currentRole">Manufacturer</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section id="dashboard" class="page active-page">
+
+                <div class="welcome-banner">
+
+                    <div>
+                        <h1>Welcome to LogiChain 👋</h1>
+
+                        <p>
+                            Monitor products, shipments and blockchain transactions
+                            from one place.
+                        </p>
+                    </div>
+
+                    <div class="blockchain-icon">
+                        🔗
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            📦
+                        </div>
+
+                        <div>
+                            <span>Total Products</span>
+                            <h2 id="totalProducts">128</h2>
+                            <small class="positive">↑ 12% this month</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            🚚
+                        </div>
+
+                        <div>
+                            <span>Active Shipments</span>
+                            <h2 id="activeShipments">24</h2>
+                            <small>8 in transit</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ✅
+                        </div>
+
+                        <div>
+                            <span>Delivered</span>
+                            <h2>89</h2>
+                            <small class="positive">↑ 8% this month</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            ⛓️
+                        </div>
+
+                        <div>
+                            <span>Blockchain Transactions</span>
+                            <h2 id="transactionCount">342</h2>
+                            <small>Verified records</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Perform common logistics operations</p>
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <button onclick="showPage('manufacturer')">
+                        <span>🏭</span>
+                        <strong>Register Product</strong>
+                        <small>Add a new product</small>
+                    </button>
+
+                    <button onclick="showPage('warehouse')">
+                        <span>📦</span>
+                        <strong>Update Warehouse</strong>
+                        <small>Manage inventory</small>
+                    </button>
+
+                    <button onclick="showPage('transport')">
+                        <span>🚚</span>
+                        <strong>Create Shipment</strong>
+                        <small>Start transportation</small>
+                    </button>
+
+                    <button onclick="showPage('customer')">
+                        <span>🔍</span>
+                        <strong>Track Product</strong>
+                        <small>View product history</small>
+                    </button>
+
+                </div>
+
+
+                <!-- RECENT TRANSACTIONS -->
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Recent Blockchain Transactions</h2>
+                        <p>Latest verified logistics events</p>
+                    </div>
+
+                    <button class="outline-btn" onclick="showPage('history')">
+                        View All
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Product</th>
+                                <th>Event</th>
+                                <th>Participant</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td class="transaction-id">
+                                    TXN-8F32A1
+                                </td>
+
+                                <td>
+                                    PROD-1001
+                                </td>
+
+                                <td>
+                                    Product Registered
+                                </td>
+
+                                <td>
+                                    Manufacturer
+                                </td>
+
+                                <td>
+                                    10 mins ago
+                                </td>
+
+                                <td>
+                                    <span class="badge success">
+                                        Verified
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="transaction-id">
+                                    TXN-8F32A2
+                                </td>
+
+                                <td>
+                                    PROD-1002
+                                </td>
+
+                                <td>
+                                    Warehouse Received
+                                </td>
+
+                                <td>
+                                    Warehouse
+                                </td>
+
+                                <td>
+                                    25 mins ago
+                                </td>
+
+                                <td>
+                                    <span class="badge success">
+                                        Verified
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="transaction-id">
+                                    TXN-8F32A3
+                                </td>
+
+                                <td>
+                                    PROD-1003
+                                </td>
+
+                                <td>
+                                    Location Updated
+                                </td>
+
+                                <td>
+                                    Transport
+                                </td>
+
+                                <td>
+                                    42 mins ago
+                                </td>
+
+                                <td>
+                                    <span class="badge success">
+                                        Verified
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= MANUFACTURER ================= -->
+
+            <section id="manufacturer" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Manufacturer Module</h1>
+
+                    <p>
+                        Register newly manufactured products on the blockchain.
+                    </p>
+
+                </div>
+
+
+                <div class="content-grid">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Register New Product</h2>
+                                <p>Product details will be recorded on blockchain</p>
+                            </div>
+
+                            <span class="module-icon">🏭</span>
+
+                        </div>
+
+
+                        <form id="productForm" onsubmit="registerProduct(event)">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label>Product ID</label>
+
+                                    <input
+                                        type="text"
+                                        id="productId"
+                                        placeholder="Example: PROD-1005"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>Product Name</label>
+
+                                    <input
+                                        type="text"
+                                        id="productName"
+                                        placeholder="Example: Smart Watch"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>Batch Number</label>
+
+                                    <input
+                                        type="text"
+                                        id="batchNumber"
+                                        placeholder="Example: BATCH-2026-01"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>Manufacturing Date</label>
+
+                                    <input
+                                        type="date"
+                                        id="manufacturingDate"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group full-width">
+
+                                    <label>Owner</label>
+
+                                    <input
+                                        type="text"
+                                        id="owner"
+                                        placeholder="Manufacturer name"
+                                        value="ABC Manufacturing Ltd."
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group full-width">
+
+                                    <label>Product Description</label>
+
+                                    <textarea
+                                        id="productDescription"
+                                        rows="4"
+                                        placeholder="Enter product description..."
+                                    ></textarea>
+
+                                </div>
+
+                            </div>
+
+
+                            <button class="primary-btn" type="submit">
+                                🔗 Register Product on Blockchain
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <div class="card blockchain-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Blockchain Record</h2>
+                                <p>Transaction information</p>
+                            </div>
+
+                            <span>⛓️</span>
+
+                        </div>
+
+
+                        <div id="productTransaction">
+
+                            <div class="empty-state">
+
+                                <div>🔗</div>
+
+                                <p>
+                                    Submit a product to generate a
+                                    blockchain transaction.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Registered Products</h2>
+                            <p>Products registered by manufacturer</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Batch</th>
+                                    <th>Date</th>
+                                    <th>Owner</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="productTable">
+
+                                <tr>
+                                    <td>PROD-1001</td>
+                                    <td>Smart Watch</td>
+                                    <td>BATCH-001</td>
+                                    <td>10/09/2026</td>
+                                    <td>ABC Manufacturing</td>
+                                    <td>
+                                        <span class="badge success">
+                                            Blockchain Verified
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>PROD-1002</td>
+                                    <td>Medical Sensor</td>
+                                    <td>BATCH-002</td>
+                                    <td>11/09/2026</td>
+                                    <td>ABC Manufacturing</td>
+                                    <td>
+                                        <span class="badge success">
+                                            Blockchain Verified
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= WAREHOUSE ================= -->
+
+            <section id="warehouse" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Warehouse Module</h1>
+
+                    <p>
+                        Manage inventory and record warehouse movements.
+                    </p>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">📦</div>
+
+                        <div>
+                            <span>Total Inventory</span>
+                            <h2>156</h2>
+                            <small>Products stored</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">📥</div>
+
+                        <div>
+                            <span>Received Today</span>
+                            <h2>18</h2>
+                            <small>New products</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">📤</div>
+
+                        <div>
+                            <span>Dispatched</span>
+                            <h2>12</h2>
+                            <small>Today</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="content-grid">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Receive Product</h2>
+                                <p>Record product arrival in warehouse</p>
+                            </div>
+
+                            <span class="module-icon">📦</span>
+
+                        </div>
+
+
+                        <form onsubmit="receiveProduct(event)">
+
+                            <div class="form-group">
+
+                                <label>Product ID</label>
+
+                                <input
+                                    type="text"
+                                    id="warehouseProductId"
+                                    placeholder="PROD-1001"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Storage Location</label>
+
+                                <input
+                                    type="text"
+                                    id="storageLocation"
+                                    placeholder="Rack A-12"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Product Condition</label>
+
+                                <select id="productCondition">
+
+                                    <option>Good</option>
+                                    <option>Damaged</option>
+                                    <option>Needs Inspection</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <button class="primary-btn">
+                                🔗 Record Warehouse Update
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Warehouse Status</h2>
+                                <p>Current inventory condition</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="inventory-status">
+
+                            <div class="inventory-item">
+
+                                <span>Good Condition</span>
+
+                                <strong>142</strong>
+
+                            </div>
+
+
+                            <div class="progress-bar">
+
+                                <div class="progress green-progress"></div>
+
+                            </div>
+
+
+                            <div class="inventory-item">
+
+                                <span>Needs Inspection</span>
+
+                                <strong>9</strong>
+
+                            </div>
+
+
+                            <div class="progress-bar">
+
+                                <div class="progress orange-progress"></div>
+
+                            </div>
+
+
+                            <div class="inventory-item">
+
+                                <span>Damaged</span>
+
+                                <strong>5</strong>
+
+                            </div>
+
+
+                            <div class="progress-bar">
+
+                                <div class="progress red-progress"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Current Inventory</h2>
+                            <p>Products currently stored in warehouse</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product</th>
+                                    <th>Location</th>
+                                    <th>Condition</th>
+                                    <th>Received</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>PROD-1001</td>
+                                    <td>Smart Watch</td>
+                                    <td>Rack A-12</td>
+                                    <td>Good</td>
+                                    <td>12/09/2026</td>
+                                    <td>
+                                        <span class="badge success">
+                                            Stored
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>PROD-1002</td>
+                                    <td>Medical Sensor</td>
+                                    <td>Rack B-04</td>
+                                    <td>Good</td>
+                                    <td>12/09/2026</td>
+                                    <td>
+                                        <span class="badge success">
+                                            Stored
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= TRANSPORT ================= -->
+
+            <section id="transport" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Transportation Module</h1>
+
+                    <p>
+                        Create shipments and update location, status and ETA.
+                    </p>
+
+                </div>
+
+
+                <div class="content-grid">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Create Shipment</h2>
+                                <p>Start a new product shipment</p>
+                            </div>
+
+                            <span class="module-icon">🚚</span>
+
+                        </div>
+
+
+                        <form onsubmit="createShipment(event)">
+
+                            <div class="form-group">
+
+                                <label>Shipment ID</label>
+
+                                <input
+                                    type="text"
+                                    id="shipmentId"
+                                    placeholder="SHIP-5001"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Product ID</label>
+
+                                <input
+                                    type="text"
+                                    id="shipmentProductId"
+                                    placeholder="PROD-1001"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label>From</label>
+
+                                    <input
+                                        type="text"
+                                        id="shipmentFrom"
+                                        placeholder="Chennai Warehouse"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>To</label>
+
+                                    <input
+                                        type="text"
+                                        id="shipmentTo"
+                                        placeholder="Bangalore Retailer"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Vehicle Number</label>
+
+                                <input
+                                    type="text"
+                                    id="vehicleNumber"
+                                    placeholder="TN01AB1234"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <button class="primary-btn">
+                                🔗 Create Shipment
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Update Shipment</h2>
+                                <p>Update current transportation details</p>
+                            </div>
+
+                        </div>
+
+
+                        <form onsubmit="updateShipment(event)">
+
+                            <div class="form-group">
+
+                                <label>Shipment ID</label>
+
+                                <input
+                                    type="text"
+                                    id="updateShipmentId"
+                                    placeholder="SHIP-5001"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Current Location</label>
+
+                                <input
+                                    type="text"
+                                    id="currentLocation"
+                                    placeholder="Vellore"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Delivery Status</label>
+
+                                <select id="shipmentStatus">
+
+                                    <option>In Transit</option>
+                                    <option>Delayed</option>
+                                    <option>Arrived at Destination</option>
+                                    <option>Delivered</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Estimated Arrival</label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="eta"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <button class="primary-btn">
+                                🔗 Update Blockchain
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Active Shipments</h2>
+                            <p>Current shipments in transportation</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="shipment-list">
+
+                        <div class="shipment-card">
+
+                            <div class="shipment-main">
+
+                                <div class="shipment-icon">
+                                    🚚
+                                </div>
+
+                                <div>
+
+                                    <h3>SHIP-5001</h3>
+
+                                    <p>
+                                        PROD-1001 • Smart Watch
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="shipment-route">
+
+                                <span>Chennai</span>
+
+                                <div class="route-line">
+                                    ━━━━━━━━━▶
+                                </div>
+
+                                <span>Bangalore</span>
+
+                            </div>
+
+
+                            <div>
+
+                                <span class="badge warning">
+                                    In Transit
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="shipment-card">
+
+                            <div class="shipment-main">
+
+                                <div class="shipment-icon">
+                                    🚚
+                                </div>
+
+                                <div>
+
+                                    <h3>SHIP-5002</h3>
+
+                                    <p>
+                                        PROD-1002 • Medical Sensor
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="shipment-route">
+
+                                <span>Chennai</span>
+
+                                <div class="route-line">
+                                    ━━━━━━━━━▶
+                                </div>
+
+                                <span>Hyderabad</span>
+
+                            </div>
+
+
+                            <div>
+
+                                <span class="badge warning">
+                                    In Transit
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= RETAILER ================= -->
+
+            <section id="retailer" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Retailer Module</h1>
+
+                    <p>
+                        Verify shipments and receive products using blockchain records.
+                    </p>
+
+                </div>
+
+
+                <div class="content-grid">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Verify Shipment</h2>
+                                <p>Check blockchain shipment information</p>
+                            </div>
+
+                            <span class="module-icon">🏪</span>
+
+                        </div>
+
+
+                        <form onsubmit="verifyShipment(event)">
+
+                            <div class="form-group">
+
+                                <label>Shipment ID</label>
+
+                                <input
+                                    type="text"
+                                    id="retailerShipmentId"
+                                    placeholder="SHIP-5001"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <button class="primary-btn">
+                                🔍 Verify Blockchain Record
+                            </button>
+
+                        </form>
+
+
+                        <div id="verificationResult"></div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Receive Shipment</h2>
+                                <p>Confirm product delivery to retailer</p>
+                            </div>
+
+                        </div>
+
+
+                        <form onsubmit="receiveShipment(event)">
+
+                            <div class="form-group">
+
+                                <label>Shipment ID</label>
+
+                                <input
+                                    type="text"
+                                    id="receiveShipmentId"
+                                    placeholder="SHIP-5001"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Receiving Condition</label>
+
+                                <select id="receivingCondition">
+
+                                    <option>Good</option>
+                                    <option>Damaged</option>
+                                    <option>Partial</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <button class="primary-btn">
+                                🔗 Confirm Receipt
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Pending Shipments</h2>
+                            <p>Shipments waiting for retailer confirmation</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Shipment</th>
+                                    <th>Product</th>
+                                    <th>From</th>
+                                    <th>Arrival</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>SHIP-5001</td>
+
+                                    <td>Smart Watch</td>
+
+                                    <td>Chennai</td>
+
+                                    <td>Today</td>
+
+                                    <td>
+                                        <span class="badge warning">
+                                            In Transit
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button
+                                            class="small-btn"
+                                            onclick="fillReceiveShipment('SHIP-5001')"
+                                        >
+                                            Receive
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>SHIP-5002</td>
+
+                                    <td>Medical Sensor</td>
+
+                                    <td>Chennai</td>
+
+                                    <td>Tomorrow</td>
+
+                                    <td>
+                                        <span class="badge warning">
+                                            In Transit
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button
+                                            class="small-btn"
+                                            onclick="fillReceiveShipment('SHIP-5002')"
+                                        >
+                                            Receive
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CUSTOMER ================= -->
+
+            <section id="customer" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Customer Tracking</h1>
+
+                    <p>
+                        Verify product authenticity and view complete shipment history.
+                    </p>
+
+                </div>
+
+
+                <div class="card tracking-search">
+
+                    <div class="search-box">
+
+                        <input
+                            type="text"
+                            id="trackingId"
+                            placeholder="Enter Product ID e.g. PROD-1001"
+                        >
+
+                        <button class="primary-btn" onclick="trackProduct()">
+                            🔍 Track Product
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="trackingResult">
+
+                    <div class="empty-tracking">
+
+                        <div class="large-icon">
+                            📦
+                        </div>
+
+                        <h2>Track Your Product</h2>
+
+                        <p>
+                            Enter a Product ID above to view its complete
+                            blockchain journey.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= HISTORY ================= -->
+
+            <section id="history" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Blockchain History</h1>
+
+                    <p>
+                        View verified logistics transactions recorded on the blockchain.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="history-header">
+
+                        <div>
+
+                            <h2>Transaction Ledger</h2>
+
+                            <p>
+                                Immutable logistics event records
+                            </p>
+
+                        </div>
+
+
+                        <div class="blockchain-live">
+
+                            <span class="status-dot"></span>
+
+                            Blockchain Connected
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Product ID</th>
+                                    <th>Function</th>
+                                    <th>Participant</th>
+                                    <th>Timestamp</th>
+                                    <th>Block</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="historyTable">
+
+                                <tr>
+
+                                    <td class="transaction-id">
+                                        TXN-8F32A1
+                                    </td>
+
+                                    <td>PROD-1001</td>
+
+                                    <td>RegisterProduct</td>
+
+                                    <td>Manufacturer</td>
+
+                                    <td>12/09/2026 10:25</td>
+
+                                    <td>#000128</td>
+
+                                    <td>
+                                        <span class="badge success">
+                                            Verified
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="transaction-id">
+                                        TXN-8F32A2
+                                    </td>
+
+                                    <td>PROD-1001</td>
+
+                                    <td>WarehouseReceive</td>
+
+                                    <td>Warehouse</td>
+
+                                    <td>12/09/2026 11:10</td>
+
+                                    <td>#000129</td>
+
+                                    <td>
+                                        <span class="badge success">
+                                            Verified
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="transaction-id">
+                                        TXN-8F32A3
+                                    </td>
+
+                                    <td>PROD-1001</td>
+
+                                    <td>LocationUpdate</td>
+
+                                    <td>Transport</td>
+
+                                    <td>12/09/2026 13:45</td>
+
+                                    <td>#000130</td>
+
+                                    <td>
+                                        <span class="badge success">
+                                            Verified
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="transaction-id">
+                                        TXN-8F32A4
+                                    </td>
+
+                                    <td>PROD-1001</td>
+
+                                    <td>DeliveryConfirmation</td>
+
+                                    <td>Retailer</td>
+
+                                    <td>13/09/2026 09:15</td>
+
+                                    <td>#000131</td>
+
+                                    <td>
+                                        <span class="badge success">
+                                            Verified
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ADMIN ================= -->
+
+            <section id="admin" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Administrator</h1>
+
+                    <p>
+                        Monitor participants and blockchain network status.
+                    </p>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            👥
+                        </div>
+
+                        <div>
+                            <span>Participants</span>
+                            <h2>6</h2>
+                            <small>Authorized organizations</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            🟢
+                        </div>
+
+                        <div>
+                            <span>Network</span>
+                            <h2>Online</h2>
+                            <small>Fabric network active</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            ⛓️
+                        </div>
+
+                        <div>
+                            <span>Blocks</span>
+                            <h2>131</h2>
+                            <small>Ledger blocks</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>Network Participants</h2>
+
+                            <p>
+                                Authorized logistics stakeholders
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="participants">
+
+                        <div class="participant">
+
+                            <div class="participant-icon">
+                                🏭
+                            </div>
+
+                            <div>
+
+                                <strong>Manufacturer</strong>
+
+                                <small>Authorized</small>
+
+                            </div>
+
+                            <span class="badge success">
+                                Active
+                            </span>
+
+                        </div>
+
+
+                        <div class="participant">
+
+                            <div class="participant-icon">
+                                🏢
+                            </div>
+
+                            <div>
+
+                                <strong>Warehouse</strong>
+
+                                <small>Authorized</small>
+
+                            </div>
+
+                            <span class="badge success">
+                                Active
+                            </span>
+
+                        </div>
+
+
+                        <div class="participant">
+
+                            <div class="participant-icon">
+                                🚚
+                            </div>
+
+                            <div>
+
+                                <strong>Transport Company</strong>
+
+                                <small>Authorized</small>
+
+                            </div>
+
+                            <span class="badge success">
+                                Active
+                            </span>
+
+                        </div>
+
+
+                        <div class="participant">
+
+                            <div class="participant-icon">
+                                🏪
+                            </div>
+
+                            <div>
+
+                                <strong>Retailer</strong>
+
+                                <small>Authorized</small>
+
+                            </div>
+
+                            <span class="badge success">
+                                Active
+                            </span>
+
+                        </div>
+
+
+                        <div class="participant">
+
+                            <div class="participant-icon">
+                                👤
+                            </div>
+
+                            <div>
+
+                                <strong>Customer</strong>
+
+                                <small>Tracking Access</small>
+
+                            </div>
+
+                            <span class="badge success">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>Blockchain Components</h2>
+
+                            <p>
+                                Hyperledger Fabric network components
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="component-grid">
+
+                        <div class="component">
+                            <span>🔐</span>
+                            <strong>Certificate Authority</strong>
+                            <small>Online</small>
+                        </div>
+
+                        <div class="component">
+                            <span>👤</span>
+                            <strong>MSP</strong>
+                            <small>Online</small>
+                        </div>
+
+                        <div class="component">
+                            <span>🖥️</span>
+                            <strong>Peer Nodes</strong>
+                            <small>Online</small>
+                        </div>
+
+                        <div class="component">
+                            <span>📋</span>
+                            <strong>Ordering Service</strong>
+                            <small>Online</small>
+                        </div>
+
+                        <div class="component">
+                            <span>📜</span>
+                            <strong>Chaincode</strong>
+                            <small>Running</small>
+                        </div>
+
+                        <div class="component">
+                            <span>⛓️</span>
+                            <strong>Ledger</strong>
+                            <small>Synced</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- TOAST NOTIFICATION -->
+
+    <div id="toast" class="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Success</span>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
